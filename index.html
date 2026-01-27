@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pizza For You 🍕 — Order Online</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="30" fill="#ffdede"/>
+            <path d="M20 34c2-6 12-10 18-6 6 4 4 12-2 16-6 4-16 2-20-4" fill="#d9534f"/>
+            <text x="32" y="50" font-size="6" text-anchor="middle" fill="#c43f3f">🍕</text>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand">Pizza For You 🍕</h1>
+          <p class="tag">Fresh. Local. Malinamnam.</p>
+        </div>
+      </div>
+
+      <nav class="nav-actions">
+        <button id="view-menu" class="ghost">Menu</button>
+        <button id="open-cart" class="primary">Cart (<span id="cart-count">0</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-left">
+        <h2>Hot & Fresh — Delivered to your door</h2>
+        <p>Try our best sellers or craft your own. Free delivery for orders ₱800+</p>
+        <div class="hero-ctas">
+          <button id="order-now" class="primary large">Order Now</button>
+          <button id="learn-more" class="ghost">View Menu</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img src="https://thumbs.dreamstime.com/b/realistic-pizza-background-menu-poster-traditional-italian-food-toppings-restaurant-banner-advertising-vector-d-173434987.jpg" alt="Pizza banner">
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Menu</h2>
+      <div id="menu" class="menu-grid"></div>
+    </section>
+  </main>
+
+  <!-- Backdrop for cart -->
+  <div id="cart-backdrop" class="backdrop hidden" aria-hidden="true"></div>
+
+  <!-- Sliding Cart Panel -->
+  <aside id="cart-panel" class="cart-panel closed" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Your Order</h3>
+      <button id="close-cart" class="ghost small">Close</button>
+    </div>
+
+    <div id="cart-items" class="cart-items"></div>
+
+    <div class="cart-summary">
+      <div class="line"><span>Subtotal</span><span>₱<span id="subtotal">0</span></span></div>
+      <div class="line small"><span>Delivery</span><span>₱<span id="delivery-fee">50</span></span></div>
+      <div class="line total"><strong>Total</strong><strong>₱<span id="grand-total">0</span></strong></div>
+    </div>
+
+    <form id="checkout-form" class="checkout-form">
+      <label>Full name
+        <input type="text" id="cust-name" placeholder="Juan Dela Cruz" required>
+      </label>
+      <label>Cellphone
+        <input type="tel" id="cust-phone" placeholder="09XXXXXXXXX" required>
+      </label>
+      <label>Address
+        <textarea id="cust-address" placeholder="Blk 3 Lot 10, Brgy. Maligaya, QC" required></textarea>
+      </label>
+      <label>Order note (optional)
+        <input type="text" id="order-note" placeholder="e.g. Leave at gate">
+      </label>
+
+      <button type="button" id="place-order" class="primary large">Place Order</button>
+    </form>
+  </aside>
+
+  <!-- Order Confirmation Overlay -->
+  <div id="confirm-overlay" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="overlay-card">
+      <h3>Order Confirmed 🎉</h3>
+      <p id="confirm-text"></p>
+      <button id="confirm-ok" class="primary">OK — Thanks!</button>
+    </div>
+  </div>
+
+  <!-- Hidden Custom Pizza Modal (kept in DOM but hidden) -->
+  <div id="custom-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-content">
+      <h3>Make Your Own Pizza</h3>
+      <p>This feature is currently hidden. Re-enable from CSS to use.</p>
+      <button id="close-custom" class="ghost">Close</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    Pizza For You 🍕 — Quezon City, Philippines • Open 10:00–22:00
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
